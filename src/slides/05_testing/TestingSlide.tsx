@@ -143,8 +143,8 @@ export const TestingSlide: React.FC = () => {
           </h3>
           <p className={styles.conclusionText}>
             Для объективного сравнения производительности PostgreSQL, Cassandra
-            и MongoDB был выбран
-            <strong className={styles.ycsbHighlight}> YCSB</strong> как универсальный
+            и MongoDB был выбран{' '}
+            <strong className={styles.ycsbHighlight}>YCSB</strong> как универсальный
             инструмент с поддержкой как реляционных, так и NoSQL систем.
           </p>
         </motion.div>

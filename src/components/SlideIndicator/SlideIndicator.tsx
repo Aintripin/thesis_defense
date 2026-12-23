@@ -1,10 +1,13 @@
 import React from 'react'
-import { useKeyboardNavigation } from '../../hooks/useKeyboardNavigation'
 import { useTheme } from '../../contexts/ThemeContext'
 import styles from './SlideIndicator.module.scss'
 
-const SlideIndicator: React.FC = () => {
-  const { currentSlideIndex, totalSlides } = useKeyboardNavigation()
+interface SlideIndicatorProps {
+  currentSlideIndex: number
+  totalSlides: number
+}
+
+const SlideIndicator: React.FC<SlideIndicatorProps> = ({ currentSlideIndex, totalSlides }) => {
   const { isColorTheme } = useTheme()
 
   // Don't show on title slide to keep it clean

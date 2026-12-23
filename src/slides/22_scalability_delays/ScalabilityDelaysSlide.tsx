@@ -285,7 +285,10 @@ const ScalabilityDelaysSlide: React.FC = () => {
           "1"
         )
         .on("mouseenter", function(event, d) {
-          const [x, y] = d3.pointer(event, chartRef.current);
+          const box = chartRef.current!.parentElement!;
+          // the stage may be scaled down, tooltip coordinates are in unscaled px
+          const scale = box.getBoundingClientRect().width / box.offsetWidth;
+          const [x, y] = d3.pointer(event, box).map(v => v / scale);
           setTooltip({
             visible: true,
             x: x,
@@ -298,23 +301,9 @@ const ScalabilityDelaysSlide: React.FC = () => {
         });
     });
 
-  }, [activeDBs, isPrintTheme, databases, xScale, yScale, line, plotWidth, plotHeight]);
-
-  const handlePointHover = (event: React.MouseEvent, db: string, point: DataPoint) => {
-    if (!chartRef.current) return;
-    
-    const rect = chartRef.current.getBoundingClientRect();
-    setTooltip({
-      visible: true,
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top - 60,
-      content: `${databases[db].name}: ${point.threads} потоков - ${point.value}k ops/sec`
-    });
-  };
-
-  const handlePointLeave = () => {
-    setTooltip({ ...tooltip, visible: false });
-  };
+  // databases, xScale, yScale, line пересоздаются на каждом рендере: с ними график перерисовывался на каждый setTooltip
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeDBs, isPrintTheme]);
 
   return (
     <div className={`${styles.scalabilityDelaysSlide} ${isPrintTheme ? styles.printTheme : ''}`}>

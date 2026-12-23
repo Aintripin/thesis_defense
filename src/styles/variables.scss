@@ -28,14 +28,14 @@ $white-transparent-25: rgba(255, 255, 255, 0.25);
 
 // Responsive font size mixin
 @mixin responsive-font($min, $max) {
-  font-size: clamp($min, 2.5vw, $max);
+  font-size: clamp($min, calc(2.5 * var(--vw)), $max);
 }
 
 // Common Mixins
 @mixin slide-container {
   @include als-font();
   padding: 40px;
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh));
   background: $white;
 }
 

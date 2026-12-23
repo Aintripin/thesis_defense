@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as *;
 
 // Local SCSS Variables
 $primaryColor: #4285f4;
@@ -11,7 +11,7 @@ $white: #ffffff;
   background: $lightBg;
   color: #374151;
   padding: 0 0 20px 0;
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh));
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -29,7 +29,7 @@ $white: #ffffff;
     flex-direction: row;
     align-items: stretch;
     
-    height: calc(100vh - 140px);
+    height: calc(100 * var(--vh) - 140px);
     width: 100%;
     box-sizing: border-box;
     
@@ -280,7 +280,7 @@ $white: #ffffff;
   }
   
   // Responsive design
-  @media (max-width: 1400px) {
+  @container stage (max-width: 1400px) {
     .contentContainer {
       .mainContentArea .mainContent {
         padding: 40px 30px;
@@ -301,7 +301,7 @@ $white: #ffffff;
     }
   }
   
-  @media (max-width: 1200px) {
+  @container stage (max-width: 1200px) {
     .contentContainer {
       flex-direction: column;
       height: auto;
@@ -340,7 +340,7 @@ $white: #ffffff;
     }
   }
   
-  @media (max-width: 768px) {
+  @container stage (max-width: 768px) {
     .contentContainer {
       .mainContentArea .mainContent {
         // padding: 30px 20px;

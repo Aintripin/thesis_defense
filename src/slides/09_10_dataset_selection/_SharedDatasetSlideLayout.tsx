@@ -41,12 +41,12 @@ export const SharedDatasetSlideLayout: React.FC<SharedLayoutProps> = ({ subSlide
             transition={{ delay: 0.5, duration: 0.8 }}
           >
             <img 
-              src={isPrintTheme ? "/assets/bmstu/bmstu-logo-black.png" : "/assets/bmstu/bmstu-logo-white.png"} 
+              src="/assets/bmstu/bmstu-logo-white.png"
               alt="BMSTU Logo" 
               className={styles.bmstuEmblem}
               onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                target.src = isPrintTheme ? "/assets/bmstu/bmstu-logo-black.svg" : "/assets/bmstu/bmstu-logo-white.svg";
+                const target = e.currentTarget;
+                if (!target.src.endsWith('.svg')) target.src = "/assets/bmstu/bmstu-logo-white.svg";
               }}
             />
           </motion.div>

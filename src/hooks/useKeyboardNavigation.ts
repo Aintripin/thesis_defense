@@ -31,26 +31,25 @@ const slides = [
   '/goodbye'
 ];
 
+// Matches both the page's own fullscreen (F key, button) and the browser's one (F11, menu).
+// document.fullscreenElement knows only about the first.
+const fullscreenQuery = window.matchMedia('(display-mode: fullscreen)');
+const isAnyFullscreen = () => !!document.fullscreenElement || fullscreenQuery.matches;
+
+const FULLSCREEN_HINT_MS = 3000;
+
 export const useKeyboardNavigation = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { toggleTheme } = useTheme();
   const [isHelpVisible, setIsHelpVisible] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(isAnyFullscreen);
+  const [isFullscreenHintVisible, setIsFullscreenHintVisible] = useState(false);
 
   const getCurrentSlideIndex = useCallback(() => {
-    return slides.findIndex(slide => {
-      if (slide.includes('/market-analysis') && location.pathname.startsWith('/market-analysis')) {
-        return slide === location.pathname;
-      }
-      if (slide.includes('/dataset-selection') && location.pathname.startsWith('/dataset-selection')) {
-        return slide === location.pathname;
-      }
-      if (slide.includes('/main-results') && location.pathname.startsWith('/main-results')) {
-        return slide === location.pathname;
-      }
-      return slide === location.pathname;
-    });
+    // The router also matches '/problem/' and '/PROBLEM'; normalize so the keys keep working there
+    const path = location.pathname.replace(/\/+$/, '').toLowerCase();
+    return slides.indexOf(path);
   }, [location.pathname]);
 
   const navigateToSlide = useCallback((slideIndex: number) => {
@@ -70,12 +69,13 @@ export const useKeyboardNavigation = () => {
   // Fullscreen functionality
   const toggleFullscreen = useCallback(async () => {
     try {
-      if (!document.fullscreenElement) {
-        await document.documentElement.requestFullscreen();
-        setIsFullscreen(true);
-      } else {
+      if (document.fullscreenElement) {
         await document.exitFullscreen();
-        setIsFullscreen(false);
+      } else if (fullscreenQuery.matches) {
+        // The browser's own fullscreen: a page is not allowed to close it
+        setIsFullscreenHintVisible(true);
+      } else {
+        await document.documentElement.requestFullscreen();
       }
     } catch (error) {
       console.warn('Fullscreen not supported or denied:', error);
@@ -85,15 +85,19 @@ export const useKeyboardNavigation = () => {
   // Listen for fullscreen changes
   useEffect(() => {
     const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
+      setIsFullscreen(isAnyFullscreen());
+      setIsFullscreenHintVisible(false);
     };
 
+    handleFullscreenChange();
+    fullscreenQuery.addEventListener('change', handleFullscreenChange);
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
     document.addEventListener('mozfullscreenchange', handleFullscreenChange);
     document.addEventListener('MSFullscreenChange', handleFullscreenChange);
 
     return () => {
+      fullscreenQuery.removeEventListener('change', handleFullscreenChange);
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
       document.removeEventListener('mozfullscreenchange', handleFullscreenChange);
@@ -101,9 +105,19 @@ export const useKeyboardNavigation = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isFullscreenHintVisible) return;
+    const timer = window.setTimeout(() => setIsFullscreenHintVisible(false), FULLSCREEN_HINT_MS);
+    return () => window.clearTimeout(timer);
+  }, [isFullscreenHintVisible]);
+
   const handleKeyPress = useCallback((event: KeyboardEvent) => {
     // Prevent navigation if user is typing in an input field
     if (event.target && (event.target as HTMLElement).matches('input, textarea, [contenteditable]')) {
+      return;
+    }
+    // Leave browser shortcuts alone: Ctrl+P (print), Ctrl+F (find), Alt+Left (back), Cmd+...
+    if (event.ctrlKey || event.metaKey || event.altKey) {
       return;
     }
 
@@ -142,6 +156,12 @@ export const useKeyboardNavigation = () => {
         if (isHelpVisible) return;
         event.preventDefault();
         toggleFullscreen();
+        break;
+      // F11: use the page's fullscreen instead of the browser's, so that the button and F can close it
+      case 'F11':
+        if (!document.fullscreenElement && fullscreenQuery.matches) return;
+        event.preventDefault();
+        if (!event.repeat) toggleFullscreen();
         break;
       // H key for help (avoiding Firefox Quick Find conflict with ?)
       case 'KeyH':
@@ -225,6 +245,7 @@ export const useKeyboardNavigation = () => {
     toggleHelp,
     closeHelp,
     isFullscreen,
+    isFullscreenHintVisible,
     toggleFullscreen
   };
 }; 

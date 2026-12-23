@@ -19,7 +19,7 @@ const ObjectivesSection: React.FC = () => {
         <ul className={styles.objectiveList}>
           <li className={styles.objectiveItem}>
             Провести
-            <strong> комплексное сравнительное исследование</strong>
+            <strong> комплексное сравнительное исследование</strong>{' '}
             производительности постреляционных и реляционной СУБД
           </li>
           <li className={styles.objectiveItem}>

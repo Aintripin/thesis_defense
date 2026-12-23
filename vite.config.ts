@@ -1,17 +1,18 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@assets': path.resolve(__dirname, './src/assets'),
-      '@styles': path.resolve(__dirname, './src/styles'),
-      '@components': path.resolve(__dirname, './src/components'),
-      '@slides': path.resolve(__dirname, './src/slides'),
+      // Root-relative: Vite resolves '/src/...' from the project root,
+      // so the config needs neither node:path nor __dirname (no @types/node)
+      '@': '/src',
+      '@assets': '/src/assets',
+      '@styles': '/src/styles',
+      '@components': '/src/components',
+      '@slides': '/src/slides',
     },
   },
 })

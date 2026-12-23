@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as *;
 
 // SCSS Variables
 $light-bg: #f8fafc;
@@ -36,7 +36,7 @@ $print-border: #cccccc;
   background: linear-gradient(135deg, $light-bg 0%, #e0f2fe 50%, #e0e7ff 100%);
   color: $text-primary;
   padding: 0 0 20px 0;
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh));
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -52,7 +52,7 @@ $print-border: #cccccc;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    height: calc(100vh - 110px);
+    height: calc(100 * var(--vh) - 110px);
     overflow: hidden;
   }
 
@@ -364,6 +364,10 @@ $print-border: #cccccc;
     border: 2px solid $print-border;
     box-shadow: none;
 
+    &::before {
+      background: $print-text-primary;
+    }
+
     .conclusionTitle {
       color: $print-text-primary;
     }
@@ -386,7 +390,7 @@ $print-border: #cccccc;
 }
 
 // Responsive Design
-@media (max-width: 1400px) {
+@container stage (max-width: 1400px) {
   .testingSlide {
     .contentContainer {
       padding: 25px;
@@ -431,7 +435,7 @@ $print-border: #cccccc;
   }
 }
 
-@media (max-width: 768px) {
+@container stage (max-width: 768px) {
   .testingSlide {
     .contentContainer {
       padding: 20px;

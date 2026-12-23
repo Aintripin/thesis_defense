@@ -30,8 +30,8 @@ $print-text-muted: #666666;
   position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  width: calc(100 * var(--vw));
+  height: calc(100 * var(--vh));
   z-index: 10;
   overflow: hidden;
   @include als-font();
@@ -114,7 +114,7 @@ $print-text-muted: #666666;
   min-height: 0;
   position: relative;
   // padding-left: 60px;
-  margin-left: -300px;
+  margin-left: max(-300px, min(-40px, 700px - calc(50 * var(--vw)))); // was -300px: text went off-screen below ~2000px width
 }
 
 /* Thank You Section - Left aligned */
@@ -123,7 +123,7 @@ $print-text-muted: #666666;
 
 
   .thankYouTitle {
-    @include responsive-font(80px, 12vw, 140px);
+    @include responsive-font(80px, calc(12 * var(--vw)), 140px);
     font-weight: 700;
     line-height: 1;
     margin: 0;
@@ -147,11 +147,11 @@ $print-text-muted: #666666;
   bottom: 60px;
   left: 60px;
   z-index: 5;
-  margin-left: -300px;
+  margin-left: max(-300px, min(-40px, 700px - calc(50 * var(--vw))));
 
   .contacts {
     color: $white-transparent-85;
-    @include responsive-font(24px, 3vw, 36px);
+    @include responsive-font(24px, calc(3 * var(--vw)), 36px);
     font-weight: 500;
     letter-spacing: 1px;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
@@ -159,7 +159,7 @@ $print-text-muted: #666666;
 }
 
 /* Responsive Design */
-@media (max-width: 1200px) {
+@container stage (max-width: 1200px) {
   .goodbyeSlideFullscreen {
     .goodbyeContentContainer {
       padding: 0 40px;
@@ -184,7 +184,7 @@ $print-text-muted: #666666;
   }
 }
 
-@media (max-width: 768px) {
+@container stage (max-width: 768px) {
   .goodbyeSlideFullscreen {
     .goodbyeContentContainer {
       padding: 0 30px;
@@ -213,7 +213,7 @@ $print-text-muted: #666666;
   }
 }
 
-@media (max-width: 480px) {
+@container stage (max-width: 480px) {
   .goodbyeSlideFullscreen {
     .goodbyeContentContainer {
       padding: 0 20px;

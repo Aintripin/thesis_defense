@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as *;
 
 // Local SCSS Variables
 $fontFamilyHeading: 'ALS Sector Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
@@ -23,7 +23,7 @@ $scalability-border: #60a5fa;
 .technicalOptimizationSlide {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: calc(100 * var(--vh));
   background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 100%);
   padding-bottom: 20px;
   box-sizing: border-box;
@@ -41,7 +41,7 @@ $scalability-border: #60a5fa;
     width: 100%;
     max-width: 1800px;
     height: 100%;
-    max-height: calc(100vh - 120px);
+    max-height: calc(100 * var(--vh) - 120px);
     background: $white;
     border-radius: 16px;
     box-shadow: 0 8px 30px rgba(0, 30, 80, 0.1);
@@ -192,7 +192,7 @@ $scalability-border: #60a5fa;
     }
     
     .categoryBadge {
-      border: 1px solid black;
+      border: 1px solid black !important;
       background: white !important;
       color: black !important;
     }

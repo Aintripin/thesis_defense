@@ -1,4 +1,4 @@
-@import '../../../styles/variables'; // Path updated
+@use '../../../styles/variables' as *; // Path updated
 
 // SCSS Variables (local to this file if not in _variables.scss, or can be removed if they are)
 $light-bg: #f8fafc;
@@ -295,7 +295,7 @@ $print-border: #cccccc;
 
 // Responsive Design - this should be adjusted based on how the new layout component behaves
 // Or potentially moved to a global stylesheet if these breakpoints are common.
-@media (max-width: 1400px) {
+@container stage (max-width: 1400px) {
   .contentContainer { // Updated class name
     grid-template-columns: 1fr;
     gap: 20px;
@@ -319,7 +319,7 @@ $print-border: #cccccc;
   }
 }
 
-@media (max-width: 768px) {
+@container stage (max-width: 768px) {
   .contentContainer { // Updated class name
     padding: 20px;
     height: auto;

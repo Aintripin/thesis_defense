@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as *;
 
 // Local SCSS Variables
 $fontFamilyHeading: 'ALS Sector Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
@@ -8,8 +8,8 @@ $lightBg: #f8fafc;
 $white: #ffffff;
 
 .visualizationSlide {
-  height: 100vh;
-  width: 100vw;
+  height: calc(100 * var(--vh));
+  width: calc(100 * var(--vw));
   background: $lightBg;
   color: #334155;
   display: flex;
@@ -58,7 +58,7 @@ $white: #ffffff;
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 25px;
-  height: calc(100vh - 120px);
+  height: calc(100 * var(--vh) - 120px);
   overflow: hidden;
 }
 

@@ -13,7 +13,6 @@ import ReactFlow, {
 } from 'reactflow';
 import 'reactflow/dist/style.css';
 import { motion } from 'framer-motion';
-import { Database, GitBranch } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
 import styles from './DataPreparationSlide.module.scss';
 import { DetailedMongoDbFlow } from './DetailedMongoDbFlow.tsx';
@@ -123,7 +122,7 @@ const Flowchart = ({ initialNodes, initialEdges }: FlowchartProps) => {
   );
 };
 
-export const _DataPreparationSlide = () => {
+const DataPreparationSlideContent = () => {
   const { isPrintTheme } = useTheme();
 
   return (
@@ -138,10 +137,6 @@ export const _DataPreparationSlide = () => {
             font-size: 24px !important;
             top: -20px !important;
             right: -20px !important;
-          }
-          .printTheme .${styles.stepDescription} code {
-            background: white !important;
-            color: black !important;
           }
           .${styles.stepDescription} b {
             font-size: 1.6rem !important;
@@ -162,49 +157,6 @@ export const _DataPreparationSlide = () => {
           }
         `}
       </style>
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-            .${styles.flowchartHighlight},
-            span.${styles.flowchartHighlight},
-            .${styles.flowchartBox} .${styles.flowchartHighlight},
-            .${styles.flowchartBox} span.${styles.flowchartHighlight},
-            .react-flow__node .${styles.flowchartHighlight},
-            .react-flow__node span.${styles.flowchartHighlight},
-            .react-flow__node-custom .${styles.flowchartHighlight},
-            .react-flow__node-custom span.${styles.flowchartHighlight} {
-              background: ${isPrintTheme ? '#000' : '#4285f4'} !important;
-              color: ${isPrintTheme ? '#fff' : '#ffffff'} !important;
-              padding: 4px 8px !important;
-              border-radius: 6px !important;
-              font-weight: 700 !important;
-              font-size: 18px !important;
-              display: inline-block !important;
-              font-family: 'ALS Sector Regular', sans-serif !important;
-              line-height: 1.2 !important;
-              opacity: 1 !important;
-              visibility: visible !important;
-              text-shadow: none !important;
-              border: ${isPrintTheme ? '1px solid #000' : 'none'} !important;
-              box-shadow: ${isPrintTheme ? 'none' : '0 2px 4px rgba(66, 133, 244, 0.3)'} !important;
-              text-decoration: none !important;
-              position: relative !important;
-              z-index: 999 !important;
-            }
-            
-            .${styles.flowchartHighlight}::before {
-              content: '' !important;
-              position: absolute !important;
-              top: 0 !important;
-              left: 0 !important;
-              right: 0 !important;
-              bottom: 0 !important;
-              background: ${isPrintTheme ? '#000' : '#4285f4'} !important;
-              z-index: -1 !important;
-            }
-          `,
-        }}
-      />
 
       <SlideHeading size="small">Стратегии подготовки данных MongoDB</SlideHeading>
 
@@ -254,8 +206,8 @@ export const _DataPreparationSlide = () => {
   );
 };
 
-export const DataPreparationSlide = forwardRef<HTMLDivElement>((props, ref) => (
+export const DataPreparationSlide = forwardRef<HTMLDivElement>((_props, ref) => (
   <div ref={ref}>
-    <_DataPreparationSlide />
+    <DataPreparationSlideContent />
   </div>
 )); 

@@ -16,12 +16,13 @@ export const RegionalTrendsAreaChart: React.FC<ChartProps> = ({ isPrintTheme }) 
     { id: 'horizontal-lines', d: 'M 0,2 L 8,2 M 0,6 L 8,6', stroke: '#000', width: 1 },
     { id: 'diagonal-lines', d: 'M-2,2 l4,-4 M0,10 l10,-10 M8,12 l4,-4', stroke: '#000', width: 1.2 },
     { id: 'vertical-lines', d: 'M 3,0 L 3,12 M 9,0 L 9,12', stroke: '#000', width: 1.5 },
-    { id: 'checkerboard', d: 'M0,0 L6,0 L6,6 L0,6 Z M6,6 L12,6 L12,12 L6,12 Z', fill: '#666' }
+    { id: 'checkerboard', d: 'M0,0 L6,0 L6,6 L0,6 Z M6,6 L12,6 L12,12 L6,12 Z', fill: '#666' },
+    { id: 'dots', d: 'M2,2 L4,2 L4,4 L2,4 Z M8,8 L10,8 L10,10 L8,10 Z', fill: '#555' }
   ];
 
   useEffect(() => {
-    if (regionalTrendsChartRef.current && !regionalTrendsChartRef.current.hasAttribute('data-chart-initialized-s8-region-trends')) {
-      regionalTrendsChartRef.current.setAttribute('data-chart-initialized-s8-region-trends', 'true');
+    if (regionalTrendsChartRef.current) {
+      d3.select(regionalTrendsChartRef.current).selectAll("*").remove();
       const chartContainer = regionalTrendsChartRef.current;
       const containerWidth = chartContainer.offsetWidth;
       const containerHeight = chartContainer.offsetHeight;
@@ -97,11 +98,15 @@ export const RegionalTrendsAreaChart: React.FC<ChartProps> = ({ isPrintTheme }) 
       // Enhanced animations with wavy effects and oscillation
       areas.each(function(areaData, i) {
         const path = d3.select(this);
-        const originalPath = areaGenerator(areaData as any);
+        if (isPrintTheme) {
+          path.attr("d", areaGenerator(areaData as any));
+          return;
+        }
+
         const startArea = d3.area<any>()
           .x(d => xScale(d.data.year))
-          .y0(_ => yScale(0))
-          .y1(_ => yScale(0))
+          .y0(() => yScale(0))
+          .y1(() => yScale(0))
           .curve(d3.curveCardinal.tension(0.5));
         
         path.attr("d", startArea(areaData as any));
@@ -149,6 +154,7 @@ export const RegionalTrendsAreaChart: React.FC<ChartProps> = ({ isPrintTheme }) 
             let oscillationTime = 0;
             
             const settle = () => {
+              if (!path.node()?.isConnected) return;
               oscillationTime += 50;
               const dampingFactor = Math.max(0.3, 1 - (oscillationTime / 8000)); // Slower, less damping
               settleAmplitude = 5 * dampingFactor;
@@ -186,7 +192,7 @@ export const RegionalTrendsAreaChart: React.FC<ChartProps> = ({ isPrintTheme }) 
 
       const xAxisGroup = g.append("g")
         .attr("transform", `translate(0,${height})`)
-        .call(d3.axisBottom(xScale).tickFormat(d3.format("d")));
+        .call(d3.axisBottom(xScale).tickValues(regionTrendsData.map(d => d.year)).tickFormat(d3.format("d")));
       xAxisGroup.selectAll("text").style("fill", isPrintTheme ? "#000" : "#475569").style("font-size", "14px");
       xAxisGroup.selectAll(".domain").style("stroke", isPrintTheme ? "#000" : "#AEB8C4"); 
       xAxisGroup.selectAll("line").style("stroke", isPrintTheme ? "#000" : "#AEB8C4");

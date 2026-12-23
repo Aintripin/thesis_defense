@@ -32,14 +32,12 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
 
   useEffect(() => {
     if (!chartRef.current) {
-      console.log("[MarketOverviewSlide] chartRef.current is null, returning.");
       return;
     }
 
     const container = chartRef.current;
     // Clear previous SVG to prevent duplicates on re-render
     d3.select(container).selectAll("*").remove();
-    console.log(`[MarketOverviewSlide] Initializing chart for theme: ${isPrintTheme ? 'print' : 'color'}`);
 
     nextDotIndexRef.current = 0;
 
@@ -69,6 +67,7 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
     if (width <= 0 || height <= 0) return;
 
     const svg = d3.select(container).append("svg")
+      .attr("viewBox", `0 0 ${containerWidth} ${containerHeight}`)
       .attr("width", width + margin.left + margin.right)
       .attr("height", height + margin.top + margin.bottom);
     const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
@@ -136,20 +135,21 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
     const areaGenerator = d3.area<any>().x(d => xScale(d.data.year)).y0(d => yScale(d[0])).y1(d => yScale(d[1])).curve(d3.curveCardinal);
 
     const areas = g.selectAll(".area").data(stackedData).enter().append("path").attr("class", "area")
-      .style("fill", (d, i) => isPrintTheme ? `url(#pattern-${categories[i].key})` : `url(#gradient-${categories[i].key})`)
-      .style("stroke", (d, i) => isPrintTheme ? "#000000" : categories[i].color)
+      .style("fill", (_d, i) => isPrintTheme ? `url(#pattern-${categories[i].key})` : `url(#gradient-${categories[i].key})`)
+      .style("stroke", (_d, i) => isPrintTheme ? "#000000" : categories[i].color)
       .style("stroke-width", isPrintTheme ? 1 : 1.5);
 
     if (!isPrintTheme) {
       // Only animate in color theme
       areas.each(function(areaData, i) {
         const path = d3.select(this); const originalPath = areaGenerator(areaData as any);
-        const startArea = d3.area<any>().x(d => xScale(d.data.year)).y0(_ => yScale(0)).y1(_ => yScale(0)).curve(d3.curveCardinal);
+        const startArea = d3.area<any>().x(d => xScale(d.data.year)).y0(() => yScale(0)).y1(() => yScale(0)).curve(d3.curveCardinal);
         path.attr("d", startArea(areaData as any));
         let progress = 0, currentAmplitude = 8, currentPhase = 0;
         const frequency = 0.015, areaTotalDuration = 2000, areaStartTime = Date.now() + (i * 400);
         
         function animateRise() {
+          if (!path.node()?.isConnected) return;
           const now = Date.now(); 
           if (now < areaStartTime) { animationFrameId.current = requestAnimationFrame(animateRise); return; }
           const elapsed = now - areaStartTime; progress = Math.min(elapsed / areaTotalDuration, 1);
@@ -160,6 +160,7 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
           if (progress < 1) { animationFrameId.current = requestAnimationFrame(animateRise); } else {
             let settleAmplitude = 5, oscillationTime = 0; const maxOscillationTime = 3000;
             const settle = () => {
+              if (!path.node()?.isConnected) return;
               oscillationTime += 50; const dampingFactor = Math.max(0.1, 1 - (oscillationTime / maxOscillationTime)); settleAmplitude = 5 * dampingFactor; currentPhase += 0.15;
               if (oscillationTime < maxOscillationTime) { const settleArea = d3.area<any>().x(d => xScale(d.data.year)).y0(d => yScale(d[0])).y1(d => yScale(d[1]) + settleAmplitude * Math.sin(frequency * xScale(d.data.year) + currentPhase)).curve(d3.curveCardinal); path.attr("d", settleArea(areaData as any)); setTimeout(settle, 50); } else { path.transition().duration(500).attr("d", originalPath); }
             }; setTimeout(settle, 200);
@@ -172,7 +173,7 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
       areas.attr("d", areaGenerator as any);
     }
 
-    g.append("g").attr("transform", `translate(0,${height})`).call(d3.axisBottom(xScale).tickFormat(d3.format("d"))).selectAll("text").style("fill", isPrintTheme ? "#000000" : "#475569").style("font-size", "16px").style("font-weight", "500");
+    g.append("g").attr("transform", `translate(0,${height})`).call(d3.axisBottom(xScale).tickValues(data.map(d => d.year)).tickFormat(d3.format("d"))).selectAll("text").style("fill", isPrintTheme ? "#000000" : "#475569").style("font-size", "16px").style("font-weight", "500");
     g.append("g").call(d3.axisLeft(yScale)).selectAll("text").style("fill", isPrintTheme ? "#000000" : "#475569").style("font-size", "16px").style("font-weight", "500");
     g.selectAll(".domain").style("stroke", isPrintTheme ? "#000000" : "#64748B"); 
     g.selectAll(".tick line").style("stroke", isPrintTheme ? "#000000" : "#64748B");
@@ -186,12 +187,10 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
       const totalLinePath = g.append("path").datum(data).attr("d", line).style("fill", "none").style("stroke", "#1E293B").style("stroke-width", 3).style("visibility", "hidden");
 
       animationTimeoutId.current = setTimeout(() => {
-        console.log("[MarketOverviewSlide] Starting line and dot animation after 4s delay...");
         const pathNode = totalLinePath.node() as SVGPathElement;
         if (!pathNode) { console.error("[MarketOverviewSlide] totalLinePath.node() is null!"); return; }
         const totalLength = pathNode.getTotalLength();
         if (totalLength === 0) { console.error("[MarketOverviewSlide] totalLength is 0 for totalLinePath!"); return; }
-        console.log(`[MarketOverviewSlide] Total line path length: ${totalLength}`);
 
         totalLinePath.style("visibility", "hidden");
         
@@ -225,7 +224,6 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
           const normalizedTime_t = inverseEaseInOutCubic(targetProgressForTrigger);
           return normalizedTime_t * lineDuration;
         });
-        console.log("[MarketOverviewSlide] Dots will trigger at calculated times (ms from line anim start) based on inverse easing:", dotTriggerTimes);
         
         const dotGroups = dotsLayer.selectAll(".dot-group")
           .data(dotPositions)
@@ -248,7 +246,6 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
           .style("fill", "#FFFFFF")
           .style("opacity", 0);
         
-        console.log(`[MarketOverviewSlide] Created ${dotGroups.nodes().length} dot groups.`);
                     
         function animateLineAndDots() {
           const elapsed = Date.now() - lineAnimationStartTime;
@@ -257,7 +254,6 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
           const drawnLength = totalLength * easedProgress;
           
           if (nextDotIndexRef.current < dotTriggerTimes.length && elapsed >= dotTriggerTimes[nextDotIndexRef.current]) {
-            console.log(`[MarketOverviewSlide] Triggering dot group ${nextDotIndexRef.current} at elapsed ${elapsed.toFixed(2)}ms (scheduled: ${dotTriggerTimes[nextDotIndexRef.current].toFixed(2)}ms)`);
               
             const currentDotGroup = d3.select(dotGroups.nodes()[nextDotIndexRef.current]);
 
@@ -304,10 +300,8 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
           if (linearProgress < 1) {
             animationFrameId.current = requestAnimationFrame(animateLineAndDots);
           } else {
-            console.log("[MarketOverviewSlide] Line animation completed. Final nextDotIndex:", nextDotIndexRef.current);
             for (let i = nextDotIndexRef.current; i < dotTriggerTimes.length; i++) {
               if (elapsed >= dotTriggerTimes[i]) { 
-                console.log(`[MarketOverviewSlide] Triggering tail-end dot group ${i} at elapsed ${elapsed.toFixed(2)}ms (scheduled: ${dotTriggerTimes[i].toFixed(2)}ms)`);
                 const tailDotGroup = d3.select(dotGroups.nodes()[i]);
                 tailDotGroup.select(".dot-outer-ring")
                   .attr("r", 0).style("opacity", 0)
@@ -330,7 +324,7 @@ export const MarketOverviewSlide: React.FC = () => { // Component name updated
         .attr("cx", d => xScale(d.year)).attr("cy", d => yScale(d.total))
         .attr("r", 0).style("fill", "#FFFFFF").style("stroke", "#3B82F6").style("stroke-width", 2).style("opacity", 0);
 
-      yearMarkerPoints.each(function(d, i) {
+      yearMarkerPoints.each(function(_d, i) {
         const point = d3.select(this);
         const pointDelay = 4000 + (i / (data.length - 1)) * 3000;
         point.transition().duration(200).delay(pointDelay).attr("r", 4).style("opacity", 1)

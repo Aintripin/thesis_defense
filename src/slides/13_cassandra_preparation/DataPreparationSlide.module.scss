@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as *;
 
 // SCSS Variables
 $light-bg: #f5f5f5;
@@ -23,7 +23,7 @@ $border-light: #e0e0e0;
   @include als-font();
   background: $light-bg;
   padding: 0;
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh));
   display: flex;
   flex-direction: column;
 }
@@ -35,7 +35,7 @@ $border-light: #e0e0e0;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
   padding: 12px 32px;
   text-align: center;
-  width: 100vw;
+  width: calc(100 * var(--vw));
   position: sticky;
   top: 0;
   z-index: 100;
@@ -69,7 +69,7 @@ $border-light: #e0e0e0;
   display: flex;
   flex-direction: column;
   height: auto;
-  min-height: calc(100vh - 90px);
+  min-height: calc(100 * var(--vh) - 90px);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -138,7 +138,7 @@ $border-light: #e0e0e0;
 }
 
 .detailsContainerWrapper {
-  height: calc(100vh - 110px);
+  height: calc(100 * var(--vh) - 110px);
   overflow-y: auto;
   padding-right: 5px;
 }
@@ -254,6 +254,11 @@ $border-light: #e0e0e0;
   pre {
     margin: 0;
     font-size: 1.1rem;
+    white-space: pre-wrap;
+  }
+
+  pre, code {
+    font-family: inherit;
   }
 }
 
@@ -282,7 +287,12 @@ $border-light: #e0e0e0;
 
 /* Print theme adjustments */
 .printTheme {
-  .dataPreparationSlide, .contentContainer, .flowchartCard, .detailStep, .codeBlock {
+  &.dataPreparationSlide {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .contentContainer, .flowchartCard, .detailStep, .codeBlock {
     background: #fff !important;
     color: #000 !important;
     box-shadow: none !important;

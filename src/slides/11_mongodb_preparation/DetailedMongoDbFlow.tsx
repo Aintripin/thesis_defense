@@ -78,7 +78,7 @@ for i, doc in enumerate(dblp_collection.find()):
 
 export const DetailedMongoDbFlow = ({ stepsToShow }: { stepsToShow?: (keyof typeof steps)[] }) => {
     
-    const stepsToRender = stepsToShow ? stepsToShow.map(key => steps[key]) : Object.values(steps);
+    const stepsToRender = (stepsToShow ?? (Object.keys(steps) as (keyof typeof steps)[])).map(key => <React.Fragment key={key}>{steps[key]}</React.Fragment>);
 
     return (
         <motion.div

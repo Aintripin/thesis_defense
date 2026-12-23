@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, ArrowLeft, ArrowRight, Space, Printer, Monitor, Hash, Maximize } from 'lucide-react'
+import { X, ArrowLeft, ArrowRight, Printer, Monitor, Hash, Maximize } from 'lucide-react'
 import styles from './KeyboardShortcutsHelp.module.scss'
 
 interface KeyboardShortcutsHelpProps {
@@ -21,7 +21,7 @@ const KeyboardShortcutsHelp: React.FC<KeyboardShortcutsHelpProps> = ({ isVisible
     {
       category: 'View',
       items: [
-        { keys: ['F'], description: 'Toggle fullscreen', icon: Maximize },
+        { keys: ['F', 'F11'], description: 'Toggle fullscreen', icon: Maximize },
         { keys: ['P'], description: 'Toggle Print/Color theme', icon: Printer },
       ]
     },

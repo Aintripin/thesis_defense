@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as *;
 
 // Local SCSS Variables
 $fontFamilyHeading: 'ALS Sector Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
@@ -8,8 +8,8 @@ $white: #ffffff;
 
 // Root container
 .mainResultsSlide {
-  height: 100vh;
-  width: 100vw;
+  height: calc(100 * var(--vh));
+  width: calc(100 * var(--vw));
   background: $lightBg;
   color: #334155;
   display: flex;
@@ -117,7 +117,7 @@ $white: #ffffff;
   display: flex;
   gap: 8px;
   align-items: flex-end;
-  height: 450px;
+  height: min(750px, calc(100 * var(--vh) - 530px)); // 750px bar scale on a 1280px-high window, smaller on lower ones
   justify-content: center;
 }
 
@@ -326,7 +326,7 @@ $white: #ffffff;
   color: #475569;
   border-bottom: 1px solid #e2e8f0;
   position: relative;
-  padding-left: 20px;
+  padding-left: 32px; // room for the arrow
   line-height: 1.5;
 
   &:last-child {
@@ -358,7 +358,7 @@ $white: #ffffff;
 }
 
 // Responsive design
-@media (max-width: 1400px) {
+@container stage (max-width: 1400px) {
   .chartContainer {
     flex-direction: column;
     gap: 25px;
@@ -395,7 +395,7 @@ $white: #ffffff;
   }
 }
 
-@media (max-width: 768px) {
+@container stage (max-width: 768px) {
   .slideHeader {
     padding: 20px 25px 15px;
 

@@ -5,8 +5,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  width: 100vw;
-  height: 100vh;
+  width: calc(100 * var(--vw));
+  height: calc(100 * var(--vh));
   background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -31,7 +31,7 @@
   z-index: 1000000;
   width: 90%;
   max-width: 600px;
-  max-height: 80vh;
+  max-height: calc(80 * var(--vh));
   overflow: hidden;
   cursor: default;
   margin: 0;
@@ -100,7 +100,7 @@
 // Content area
 .content {
   padding: 24px 32px;
-  max-height: 60vh;
+  max-height: calc(60 * var(--vh));
   overflow-y: auto;
   
   // Custom scrollbar
@@ -280,7 +280,7 @@
 }
 
 // Responsive design
-@media (max-width: 640px) {
+@container stage (max-width: 640px) {
   .helpModal {
     width: 95%;
     margin: 20px;

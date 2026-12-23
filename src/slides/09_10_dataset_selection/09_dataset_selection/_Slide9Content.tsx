@@ -75,6 +75,29 @@ const sampleDatasetRecord = `{
   }
 }`;
 
+// Groups: key (a string followed by a colon), string, number, punctuation
+const jsonTokenPattern = /("(?:[^"\\]|\\.)*"(?=\s*:))|("(?:[^"\\]|\\.)*")|(-?\d+(?:\.\d+)?)|([{}[\]:,])/g;
+
+const HighlightedJson: React.FC<{ source: string }> = ({ source }) => {
+  const parts: React.ReactNode[] = [];
+  let position = 0;
+
+  for (const match of source.matchAll(jsonTokenPattern)) {
+    const [token, key, string, number] = match;
+    const className = key ? styles.jsonKey
+      : string ? styles.jsonString
+      : number ? styles.jsonNumber
+      : styles.jsonPunctuation;
+
+    parts.push(source.slice(position, match.index));
+    parts.push(<span key={match.index} className={className}>{token}</span>);
+    position = match.index + token.length;
+  }
+  parts.push(source.slice(position));
+
+  return <>{parts}</>;
+};
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -225,7 +248,7 @@ export const Slide9Content: React.FC<Slide9ContentProps> = ({ isPrintTheme }) =>
             </div>
             <div className={styles.terminalContent}>
               <pre className={styles.jsonContent}>
-                {sampleDatasetRecord}
+                {isPrintTheme ? sampleDatasetRecord : <HighlightedJson source={sampleDatasetRecord} />}
               </pre>
             </div>
           </div>

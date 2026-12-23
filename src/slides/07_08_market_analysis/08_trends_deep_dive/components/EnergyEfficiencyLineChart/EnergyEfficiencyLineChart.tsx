@@ -24,7 +24,7 @@ export const EnergyEfficiencyLineChart: React.FC<ChartProps> = ({ isPrintTheme }
       
       const margin = { top: 20, right: 30, bottom: 40, left: 70 }; // Reduced bottom margin from 50 to 40 for more plot space
       const width = containerWidth - margin.left - margin.right;
-      const height = effectiveHeight - margin.top - margin.bottom + 25; // Use effectiveHeight
+      const height = effectiveHeight - margin.top - margin.bottom + 10; // room for tick labels and "Год" below the axis
       
       const svg = d3.select(energyEfficiencyChartRef.current).append("svg")
         .attr("width", containerWidth)
@@ -68,7 +68,7 @@ export const EnergyEfficiencyLineChart: React.FC<ChartProps> = ({ isPrintTheme }
           .attr("fill", "none")
           .attr("stroke", isPrintTheme ? '#000' : category.color)
           .attr("stroke-width", 2.5)
-          .style("stroke-dasharray", isPrintTheme ? category.dash : "1,0")
+          .style("stroke-dasharray", isPrintTheme ? category.dash : "")
           .attr("d", lineGeneratorEnergy);
 
         if (!isPrintTheme) {
@@ -102,7 +102,7 @@ export const EnergyEfficiencyLineChart: React.FC<ChartProps> = ({ isPrintTheme }
 
       const xAxisGroupEnergy = g.append("g")
         .attr("transform", `translate(0,${height})`)
-        .call(d3.axisBottom(xScale).ticks(3).tickFormat(d3.format("d")));
+        .call(d3.axisBottom(xScale).tickValues([2023, 2024, 2025]).tickFormat(d3.format("d")));
       xAxisGroupEnergy.selectAll("text").style("fill", isPrintTheme ? "#000" : "#475569").style("font-size", "14px");
       xAxisGroupEnergy.selectAll(".domain, line").style("stroke", isPrintTheme ? "#000" : "#AEB8C4");
       
@@ -117,7 +117,7 @@ export const EnergyEfficiencyLineChart: React.FC<ChartProps> = ({ isPrintTheme }
       svg.append("text").attr("class", "axis-label-s8")
         .attr("text-anchor", "middle")
         .attr("x", margin.left + width / 2)
-        .attr("y", effectiveHeight + 25)  // Moved up from +18 to +12 since we reduced bottom margin
+        .attr("y", effectiveHeight + 18)
         .style("fill", isPrintTheme ? "#000" : "#475569")
         .text("Год");
       
@@ -144,7 +144,7 @@ export const EnergyEfficiencyLineChart: React.FC<ChartProps> = ({ isPrintTheme }
       <h3 className="chart-title-s8">Энергоэффективность и стоимость транзакций СУБД (2023-2025)</h3>
       
       {/* Flexbox container for Y-axis label and chart */}
-      <div style={{ display: 'flex', alignItems: 'stretch', flex: 1, margin: 0, padding: 0 }}>
+      <div style={{ display: 'flex', alignItems: 'stretch', flex: 1, minHeight: 0, margin: 0, padding: 0 }}>
         {/* Y-axis label */}
         <div 
           style={{

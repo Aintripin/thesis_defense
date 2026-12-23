@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as *;
 
 // SCSS Variables
 $light-bg: #f8fafc;
@@ -35,7 +35,7 @@ $print-light-bg: #f8f8f8;
   background: $light-bg;
   color: $text-primary;
   padding: 0 0 20px 0;
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh));
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -53,7 +53,7 @@ $print-light-bg: #f8f8f8;
     display: flex;
     align-items: center;
     justify-content: center;
-    max-height: calc(100vh - 70px);
+    max-height: calc(100 * var(--vh) - 70px);
     overflow: hidden;
   }
 
@@ -413,6 +413,10 @@ $print-light-bg: #f8f8f8;
     color: $print-text-secondary;
     border-bottom: 1px solid $print-border;
 
+    &:last-child {
+      border-bottom: none;
+    }
+
     &:before {
       color: $print-text-primary;
     }
@@ -492,7 +496,7 @@ $print-light-bg: #f8f8f8;
 }
 
 // Responsive Design
-@media (max-width: 1200px) {
+@container stage (max-width: 1200px) {
   .problemStatementSlide {
     padding: 20px;
 
@@ -525,7 +529,7 @@ $print-light-bg: #f8f8f8;
   }
 }
 
-@media (max-width: 768px) {
+@container stage (max-width: 768px) {
   .problemStatementSlide {
     .contentContainer {
       padding: 30px 20px;

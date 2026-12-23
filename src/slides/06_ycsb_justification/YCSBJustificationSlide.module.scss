@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as *;
 
 // SCSS Variables
 $light-bg: #f8fafc;
@@ -33,7 +33,7 @@ $print-border: #cccccc;
   background: $light-bg;
   color: $text-primary;
   padding: 0 0 20px 0;
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh));
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -45,7 +45,7 @@ $print-border: #cccccc;
     border-radius: 20px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     flex: 1;
-    height: calc(100vh - 140px);
+    height: calc(100 * var(--vh) - 140px);
     overflow: hidden;
     width: 100%;
     box-sizing: border-box;
@@ -56,6 +56,7 @@ $print-border: #cccccc;
     box-sizing: border-box;
     height: 100%;
     position: relative;
+    z-index: 0;
   }
 
   // BMSTU Emblem - positioned in bottom right corner
@@ -66,7 +67,7 @@ $print-border: #cccccc;
     width: 500px;
     height: 500px;
     pointer-events: none;
-    z-index: 10;
+    z-index: -1;
 
     .bmstuEmblem {
       width: 100%;
@@ -83,7 +84,7 @@ $print-border: #cccccc;
     flex-direction: column;
     gap: 1.5rem;
     height: 100%;
-    overflow-y: auto;
+    overflow: hidden; // auto flashed a scrollbar while the cards slide in
   }
 
   // Justification Cards
@@ -350,7 +351,7 @@ $print-border: #cccccc;
 }
 
 // Responsive Design
-@media (max-width: 1400px) {
+@container stage (max-width: 1400px) {
   .ycsbJustificationSlide {
     .justificationCard {
       .cardTitle {
@@ -377,7 +378,7 @@ $print-border: #cccccc;
   }
 }
 
-@media (max-width: 768px) {
+@container stage (max-width: 768px) {
   .ycsbJustificationSlide {
     .mainContentAreaWrapper {
       padding: 40px 30px;

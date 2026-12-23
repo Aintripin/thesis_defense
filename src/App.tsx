@@ -1,9 +1,10 @@
-import React from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navigation from './components/Navigation'
+import KeyboardShortcutsHelp from './components/KeyboardShortcutsHelp'
 import SlideIndicator from './components/SlideIndicator'
 import { useKeyboardNavigation } from './hooks/useKeyboardNavigation'
-import { ThemeProvider } from './contexts/ThemeContext'
+import { useStageScale } from './hooks/useStageScale'
+import { ThemeProvider, useTheme } from './contexts/ThemeContext'
 import { TitleSlide } from './slides/01_titleSlide'
 import { ProblemStatementSlide } from './slides/02_problemStatement'
 import { MarketAnalysisSlide } from './slides/03_marketAnalysis'
@@ -44,12 +45,21 @@ const MainResultsRadarWrapper = () => {
 }
 
 const AppContent = () => {
-  // Enable keyboard navigation - now inside ThemeProvider
-  useKeyboardNavigation();
+  // The only keyboard navigation instance: one keydown listener, one help/fullscreen state
+  const nav = useKeyboardNavigation();
+  useStageScale();
+  const { isPrintTheme } = useTheme();
 
   return (
-    <div className="app">
-      <Navigation />
+    <div className={isPrintTheme ? 'app app--print' : 'app'}>
+      <KeyboardShortcutsHelp isVisible={nav.isHelpVisible} onClose={nav.closeHelp} />
+      <Navigation
+        currentIndex={nav.currentSlideIndex}
+        isHelpVisible={nav.isHelpVisible}
+        toggleHelp={nav.toggleHelp}
+        isFullscreen={nav.isFullscreen}
+        toggleFullscreen={nav.toggleFullscreen}
+      />
       <Routes>
         <Route path="/" element={<Navigate to="/title" replace />} />
         <Route path="/title" element={<TitleSlide />} />
@@ -83,8 +93,12 @@ const AppContent = () => {
         <Route path="/recommendations" element={<RecommendationsSlide />} />
         <Route path="/conclusion" element={<ConclusionSlide />} />
         <Route path="/goodbye" element={<GoodbyeSlide />} />
+        <Route path="*" element={<Navigate to="/title" replace />} />
       </Routes>
-      <SlideIndicator />
+      {nav.isFullscreenHintVisible && (
+        <div className="fullscreen-hint" role="status">Чтобы выйти из полного экрана, нажмите F11</div>
+      )}
+      <SlideIndicator currentSlideIndex={nav.currentSlideIndex} totalSlides={nav.totalSlides} />
     </div>
   );
 }

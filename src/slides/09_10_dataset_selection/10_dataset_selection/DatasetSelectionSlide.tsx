@@ -96,7 +96,7 @@ interface InfoItemProps {
   index: number;
 }
 
-const InfoItem: React.FC<InfoItemProps> = ({ item, index }) => (
+const InfoItem: React.FC<InfoItemProps> = ({ item }) => (
   <motion.li
     variants={itemVariants}
     className="info-item"

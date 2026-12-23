@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Home, Target, CheckSquare, Lightbulb, Zap, BarChart3, TrendingUp, CheckCircle, Database, Settings, Cog, Wrench, Settings2, Bot, PieChart, Award, Activity, BookOpen, Handshake, Monitor, Printer, Maximize, Minimize, Star } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Home, Target, CheckSquare, Lightbulb, BarChart3, CheckCircle, Database, Settings, Cog, Wrench, Settings2, Bot, PieChart, Award, Activity, BookOpen, Handshake, Monitor, Printer, Maximize, Minimize, Star } from 'lucide-react'
 import { useTheme } from '../../contexts/ThemeContext'
-import { useKeyboardNavigation } from '../../hooks/useKeyboardNavigation'
-import KeyboardShortcutsHelp from '../KeyboardShortcutsHelp'
 import styles from './Navigation.module.scss'
 
 interface SlideEntry {
@@ -14,11 +12,19 @@ interface SlideEntry {
   end?: boolean;
 }
 
-const Navigation: React.FC = () => {
+interface NavigationProps {
+  currentIndex: number;
+  isHelpVisible: boolean;
+  toggleHelp: () => void;
+  isFullscreen: boolean;
+  toggleFullscreen: () => void;
+}
+
+// State comes from the single useKeyboardNavigation() call in App
+const Navigation: React.FC<NavigationProps> = ({ currentIndex, isHelpVisible, toggleHelp, isFullscreen, toggleFullscreen }) => {
   const location = useLocation()
   const [isNavVisible, setIsNavVisible] = useState(false)
   const { toggleTheme, isColorTheme } = useTheme()
-  const { isHelpVisible, toggleHelp, closeHelp, isFullscreen, toggleFullscreen } = useKeyboardNavigation()
   
   const slides: SlideEntry[] = [
     { path: '/title', label: 'Титульный слайд', icon: Home },
@@ -50,19 +56,6 @@ const Navigation: React.FC = () => {
   ]
 
 
-  const currentIndex = slides.findIndex(slide => {
-    // Use exact path matching for nested routes, similar to keyboard navigation
-    if (slide.path.includes('/market-analysis') && location.pathname.startsWith('/market-analysis')) {
-      return slide.path === location.pathname;
-    }
-    if (slide.path.includes('/dataset-selection') && location.pathname.startsWith('/dataset-selection')) {
-      return slide.path === location.pathname;
-    }
-    if (slide.path.includes('/main-results') && location.pathname.startsWith('/main-results')) {
-      return slide.path === location.pathname;
-    }
-    return slide.path === location.pathname;
-  });
   const prevSlide = currentIndex > 0 ? slides[currentIndex - 1] : null
   const nextSlide = currentIndex < slides.length - 1 ? slides[currentIndex + 1] : null
 
@@ -105,11 +98,6 @@ const Navigation: React.FC = () => {
         onMouseEnter={() => setIsNavVisible(true)}
       />
       
-      <KeyboardShortcutsHelp 
-        isVisible={isHelpVisible} 
-        onClose={closeHelp} 
-      />
-      
       <motion.nav 
         className={`${styles.navigation} ${isNavVisible ? styles.show : ''}`}
         initial={{ x: -280, opacity: 0 }}
@@ -134,7 +122,7 @@ const Navigation: React.FC = () => {
                 <button
                   className={`${styles.navFullscreenButton} ${isFullscreen ? styles.active : ''}`}
                   onClick={toggleFullscreen}
-                  title={`${isFullscreen ? 'Exit' : 'Enter'} fullscreen (F)`}
+                  title={`${isFullscreen ? 'Exit' : 'Enter'} fullscreen (F or F11)`}
                 >
                   {isFullscreen ? (
                     <Minimize size={16} />

@@ -1,5 +1,10 @@
 /* BMSTU Color Palette */
 :root {
+  /* Stage units: 1/100 of the slide area before scaling, see src/hooks/useStageScale.ts */
+  --stage-scale: 1;
+  --vh: calc(1vh / var(--stage-scale));
+  --vw: calc(1vw / var(--stage-scale));
+
   --bmstu-blue-primary: #1e3a8a;
   --bmstu-blue-secondary: #3b82f6;
   --bmstu-blue-light: #60a5fa;

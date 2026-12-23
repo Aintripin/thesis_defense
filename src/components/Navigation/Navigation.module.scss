@@ -11,7 +11,7 @@ $transition-fast: 0.2s ease;
   left: 0;
   bottom: 0;
   width: 280px;
-  height: 100vh;
+  height: calc(100 * var(--vh));
   z-index: 1000;
   padding: 32px 20px;
   background: rgba(255, 255, 255, 0.9);
@@ -38,7 +38,7 @@ $transition-fast: 0.2s ease;
   left: 0;
   bottom: 0;
   width: 80px;
-  height: 100vh;
+  height: calc(100 * var(--vh));
   z-index: 999;
   pointer-events: auto;
   background: transparent;
@@ -194,7 +194,7 @@ $transition-fast: 0.2s ease;
   gap: 8px;
   padding: 0 8px;
   overflow-y: auto;
-  max-height: calc(100vh - 200px);
+  max-height: calc(100 * var(--vh) - 200px);
   scroll-behavior: smooth;
   position: relative;
   
@@ -413,7 +413,7 @@ $transition-fast: 0.2s ease;
 }
 
 /* Responsive design */
-@media (max-width: 1024px) {
+@container stage (max-width: 1024px) {
   .navigation {
     width: 240px;
     padding: 24px 16px;
@@ -434,7 +434,7 @@ $transition-fast: 0.2s ease;
   }
 }
 
-@media (max-width: 768px) {
+@container stage (max-width: 768px) {
   .navigation {
     width: 200px;
     padding: 20px 12px;
@@ -510,6 +510,7 @@ $transition-fast: 0.2s ease;
 .navHelpButton {
   width: 32px;
   height: 32px;
+  padding: 0;
   border: 1px solid #1662D3;
   border-radius: 6px;
   background: white;
@@ -541,6 +542,7 @@ $transition-fast: 0.2s ease;
 .navFullscreenButton {
   width: 32px;
   height: 32px;
+  padding: 0; // global button padding from index.css squeezed the icon to 0px
   border: 1px solid #1662D3;
   border-radius: 6px;
   background: white;

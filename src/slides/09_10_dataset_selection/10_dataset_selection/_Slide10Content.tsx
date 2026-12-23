@@ -97,7 +97,7 @@ interface InfoItemProps {
   isPrintTheme: boolean;
 }
 
-const InfoItem: React.FC<InfoItemProps> = ({ item, index, isPrintTheme }) => (
+const InfoItem: React.FC<InfoItemProps> = ({ item, isPrintTheme }) => (
   <motion.li
     variants={itemVariants}
     className={styles.infoItem}

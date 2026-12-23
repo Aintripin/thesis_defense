@@ -59,7 +59,7 @@ export const PopularityTrendsLineChart: React.FC<ChartProps> = ({ isPrintTheme }
           .attr("fill", "none")
           .attr("stroke", isPrintTheme ? '#000' : category.color)
           .attr("stroke-width", 2.5)
-          .style("stroke-dasharray", isPrintTheme ? category.dash : "1,0")
+          .style("stroke-dasharray", isPrintTheme ? category.dash : "")
           .attr("d", lineGenerator.y(d => yScalePop((d as any)[category.key])));
 
         if (!isPrintTheme) {
@@ -93,7 +93,7 @@ export const PopularityTrendsLineChart: React.FC<ChartProps> = ({ isPrintTheme }
 
       const xAxisGroupPop = g.append("g")
         .attr("transform", `translate(0,${height})`)
-        .call(d3.axisBottom(xScale).tickFormat(d3.format("d")));
+        .call(d3.axisBottom(xScale).tickValues(popularityTrendsData.map(d => d.year)).tickFormat(d3.format("d")));
       xAxisGroupPop.selectAll("text").style("fill", isPrintTheme ? "#000" : "#475569").style("font-size", "14px");
       xAxisGroupPop.selectAll(".domain, line").style("stroke", isPrintTheme ? "#000" : "#AEB8C4");
       

@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as *;
 
 // Local SCSS Variables
 $fontFamilyHeading: 'ALS Sector Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
@@ -9,8 +9,8 @@ $white: #ffffff;
 
 // Root container for the entire slide page
 .automationSlide {
-  height: 100vh;
-  width: 100vw;
+  height: calc(100 * var(--vh));
+  width: calc(100 * var(--vw));
   background: $lightBg;
   color: #334155;
   display: flex;
@@ -40,7 +40,7 @@ $white: #ffffff;
   display: grid;
   grid-template-columns: 1.2fr 1fr; // Give more space to left column
   gap: 40px; // Increased from 24px to utilize more space
-  height: calc(100vh - 120px); // Adjusted for smaller header
+  height: calc(100 * var(--vh) - 120px); // Adjusted for smaller header
   overflow: hidden;
 }
 
@@ -212,7 +212,7 @@ $white: #ffffff;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px; // Reduced from 15px
-  margin-top: -28px; // Reduced from 20px to move cards up
+  margin-top: 0; // negative margin pulled the cards over the clipped list above
 }
 
 .metricCard {
@@ -256,7 +256,7 @@ $white: #ffffff;
 }
 
 // Responsive design
-@media (max-width: 1400px) {
+@container stage (max-width: 1400px) {
   .contentGrid {
     grid-template-columns: 1fr;
     gap: 20px; // Reduced from 30px
@@ -268,7 +268,7 @@ $white: #ffffff;
   }
 }
 
-@media (max-width: 768px) {
+@container stage (max-width: 768px) {
   .contentContainer {
     padding: 12px; // Reduced from 15px
   }

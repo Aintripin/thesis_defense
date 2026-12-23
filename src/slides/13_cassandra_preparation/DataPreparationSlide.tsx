@@ -113,7 +113,7 @@ const Flowchart = ({ initialNodes, initialEdges }: FlowchartProps) => {
   );
 };
 
-export const _DataPreparationSlide = () => {
+const DataPreparationSlideContent = () => {
   const { isPrintTheme } = useTheme();
 
   return (
@@ -130,7 +130,7 @@ export const _DataPreparationSlide = () => {
             <motion.div
               variants={sectionVariants}
               className={styles.flowchartCard}
-              style={{ height: '50vh', minHeight: '400px' }}
+              style={{ height: 'calc(50 * var(--vh))', minHeight: '400px' }}
             >
               <div className={styles.cardHeader}>
                 <h3 className={styles.cardTitle}>Общая схема подготовки</h3>
@@ -158,8 +158,8 @@ export const _DataPreparationSlide = () => {
   );
 };
 
-export const DataPreparationSlide = forwardRef<HTMLDivElement>((props, ref) => (
+export const DataPreparationSlide = forwardRef<HTMLDivElement>((_props, ref) => (
   <div ref={ref}>
-    <_DataPreparationSlide />
+    <DataPreparationSlideContent />
   </div>
 )); 

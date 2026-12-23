@@ -1,4 +1,4 @@
-@import '../../styles/variables';
+@use '../../styles/variables' as *;
 
 // Local SCSS Variables
 $primaryColor: #4285f4;
@@ -8,7 +8,7 @@ $lightBg: #f8f9fa;
 $white: #ffffff;
 
 .technicalImplementationSlide {
-  height: 100vh;
+  height: calc(100 * var(--vh));
   background: $lightBg;
   color: #1e293b;
   display: flex;
@@ -258,7 +258,7 @@ $white: #ffffff;
   }
   
   // Responsive Design
-  @media (max-width: 1200px) {
+  @container stage (max-width: 1200px) {
     .contentContainer {
       .contentGrid {
         grid-template-columns: 1fr;
@@ -317,7 +317,7 @@ $white: #ffffff;
     }
   }
   
-  @media (max-width: 768px) {
+  @container stage (max-width: 768px) {
     .contentContainer {
       .challengesSection,
       .resultsSection,

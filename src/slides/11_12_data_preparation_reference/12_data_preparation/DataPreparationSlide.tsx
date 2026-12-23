@@ -13,7 +13,6 @@ import ReactFlow, {
 } from 'reactflow';
 import 'reactflow/dist/style.css';
 import { motion } from 'framer-motion';
-import { Database, GitBranch } from 'lucide-react';
 import { useTheme } from '../../../contexts/ThemeContext';
 import styles from './DataPreparationSlide.module.scss';
 

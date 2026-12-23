@@ -1,6 +1,9 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import styles from '../ProblemStatementSlide.module.scss'
+import postgresLogo from '@assets/postgresql.svg'
+import mongoLogo from '@assets/mongodb.svg'
+import cassandraLogo from '@assets/apachecassandra.svg'
 
 const ResearchObjectsSection: React.FC = () => {
   return (
@@ -18,7 +21,7 @@ const ResearchObjectsSection: React.FC = () => {
       <div className={styles.dbGrid}>
         <div className={styles.dbItem}>
           <div className={`${styles.dbIcon} ${styles.dbPostgresql}`}>
-            <img src="/src/assets/postgresql.svg" alt="PostgreSQL" />
+            <img src={postgresLogo} alt="PostgreSQL" />
           </div>
           <div className={styles.dbInfo}>
             <div className={styles.dbName}>PostgreSQL</div>
@@ -28,7 +31,7 @@ const ResearchObjectsSection: React.FC = () => {
 
         <div className={styles.dbItem}>
           <div className={`${styles.dbIcon} ${styles.dbMongodb}`}>
-            <img src="/src/assets/mongodb.svg" alt="MongoDB" />
+            <img src={mongoLogo} alt="MongoDB" />
           </div>
           <div className={styles.dbInfo}>
             <div className={styles.dbName}>MongoDB</div>
@@ -38,7 +41,7 @@ const ResearchObjectsSection: React.FC = () => {
 
         <div className={styles.dbItem}>
           <div className={`${styles.dbIcon} ${styles.dbCassandra}`}>
-            <img src="/src/assets/apachecassandra.svg" alt="Cassandra" />
+            <img src={cassandraLogo} alt="Cassandra" />
           </div>
           <div className={styles.dbInfo}>
             <div className={styles.dbName}>Cassandra</div>

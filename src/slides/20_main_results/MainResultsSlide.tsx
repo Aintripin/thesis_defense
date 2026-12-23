@@ -47,15 +47,12 @@ const MainResultsSlide: React.FC<MainResultsSlideProps> = ({ initialChartType = 
         // Find all SVG elements in radar charts with more specific selector
         const radarContainer = document.querySelector('[class*="radarContainer"]');
         if (!radarContainer) {
-          console.log('Radar container not found');
           return;
         }
         
         const svgElements = radarContainer.querySelectorAll('svg');
-        console.log('Found SVG elements:', svgElements.length);
         
         svgElements.forEach((svg, index) => {
-          console.log(`Processing SVG ${index}`);
           
           // Remove existing glow filters
           const filters = svg.querySelectorAll('filter');
@@ -186,11 +183,8 @@ const MainResultsSlide: React.FC<MainResultsSlideProps> = ({ initialChartType = 
               dataPolygons = [allPolygons[allPolygons.length - 1]]; // Take the last polygon (usually the data)
             }
           }
-          
-          console.log(`Found ${dataPolygons.length} data polygons in SVG ${index}`);
-          
-          Array.from(dataPolygons).forEach((polygon, polyIndex) => {
-            console.log(`Applying pattern ${patternId} to polygon ${polyIndex}`, polygon);
+
+          Array.from(dataPolygons).forEach((polygon) => {
             polygon.setAttribute('fill', `url(#${patternId})`);
             polygon.setAttribute('stroke', '#000');
             polygon.setAttribute('stroke-width', '2');
@@ -247,7 +241,7 @@ const MainResultsSlide: React.FC<MainResultsSlideProps> = ({ initialChartType = 
 
   // Calculate bar heights (max value for scaling)
   const maxValue = Math.max(...workloadData.flatMap(d => [d.postgresql, d.mongodb, d.cassandra]));
-  const getBarHeight = (value: number) => (value / maxValue) * 750;
+  const getBarHeight = (value: number) => (value / maxValue) * 100; // % of .workloadBars, its height sets the scale
 
   // Radar chart points calculation
   const getRadarPoints = (data: number[], maxVal: number) => {
@@ -291,9 +285,6 @@ const MainResultsSlide: React.FC<MainResultsSlideProps> = ({ initialChartType = 
         </div>
 
         <div className={styles.chartContainer} style={{ 
-          display: 'flex !important', 
-          gap: '40px !important', 
-          flex: '1 !important',
           width: '100%',
           height: '100%'
         }}>
@@ -325,27 +316,27 @@ const MainResultsSlide: React.FC<MainResultsSlideProps> = ({ initialChartType = 
                     <div className={styles.workloadBars}>
                       <motion.div
                         className={`${styles.bar} ${styles.barPostgresql}`}
-                        style={{ height: `${getBarHeight(data.postgresql)}px` }}
-                        initial={{ height: 0 }}
-                        animate={{ height: `${getBarHeight(data.postgresql)}px` }}
+                        style={{ height: `${getBarHeight(data.postgresql)}%` }}
+                        initial={{ height: '0%' }}
+                        animate={{ height: `${getBarHeight(data.postgresql)}%` }}
                         transition={{ duration: 1.5, delay: index * 0.1, ease: "easeOut" }}
                       >
                         <div className={styles.barValue}>{data.postgresql}k</div>
                       </motion.div>
                       <motion.div
                         className={`${styles.bar} ${styles.barMongodb}`}
-                        style={{ height: `${getBarHeight(data.mongodb)}px` }}
-                        initial={{ height: 0 }}
-                        animate={{ height: `${getBarHeight(data.mongodb)}px` }}
+                        style={{ height: `${getBarHeight(data.mongodb)}%` }}
+                        initial={{ height: '0%' }}
+                        animate={{ height: `${getBarHeight(data.mongodb)}%` }}
                         transition={{ duration: 1.5, delay: index * 0.1 + 0.1, ease: "easeOut" }}
                       >
                         <div className={styles.barValue}>{data.mongodb}k</div>
                       </motion.div>
                       <motion.div
                         className={`${styles.bar} ${styles.barCassandra}`}
-                        style={{ height: `${getBarHeight(data.cassandra)}px` }}
-                        initial={{ height: 0 }}
-                        animate={{ height: `${getBarHeight(data.cassandra)}px` }}
+                        style={{ height: `${getBarHeight(data.cassandra)}%` }}
+                        initial={{ height: '0%' }}
+                        animate={{ height: `${getBarHeight(data.cassandra)}%` }}
                         transition={{ duration: 1.5, delay: index * 0.1 + 0.2, ease: "easeOut" }}
                       >
                         <div className={styles.barValue}>{data.cassandra}k</div>
@@ -360,6 +351,7 @@ const MainResultsSlide: React.FC<MainResultsSlideProps> = ({ initialChartType = 
             {/* Radar Charts */}
             {chartType === 'radar' && (
               <motion.div 
+                key={isPrintTheme ? 'print' : 'color'}
                 className={styles.radarContainer}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -379,9 +371,9 @@ const MainResultsSlide: React.FC<MainResultsSlideProps> = ({ initialChartType = 
                     </defs>
                     {/* Grid */}
                     <g stroke="#94a3b8" strokeWidth="3" fill="none">
-                      <polygon points="200,50 344,125 344,275 200,350 56,275 56,125" opacity="0.6" />
-                      <polygon points="200,83 311,150 311,250 200,317 89,250 89,150" opacity="0.6" />
-                      <polygon points="200,117 278,175 278,225 200,283 122,225 122,175" opacity="0.6" />
+                      {[1, 0.75, 0.5].map(k => (
+                        <polygon key={k} points={getRadarPoints(Array(6).fill(maxValue * k), maxValue)} opacity="0.6" />
+                      ))}
                     </g>
                     {/* Data */}
                     <polygon
@@ -420,9 +412,9 @@ const MainResultsSlide: React.FC<MainResultsSlideProps> = ({ initialChartType = 
                     </defs>
                     {/* Grid */}
                     <g stroke="#94a3b8" strokeWidth="3" fill="none">
-                      <polygon points="200,50 344,125 344,275 200,350 56,275 56,125" opacity="0.6" />
-                      <polygon points="200,83 311,150 311,250 200,317 89,250 89,150" opacity="0.6" />
-                      <polygon points="200,117 278,175 278,225 200,283 122,225 122,175" opacity="0.6" />
+                      {[1, 0.75, 0.5].map(k => (
+                        <polygon key={k} points={getRadarPoints(Array(6).fill(maxValue * k), maxValue)} opacity="0.6" />
+                      ))}
                     </g>
                     {/* Data */}
                     <polygon
@@ -461,9 +453,9 @@ const MainResultsSlide: React.FC<MainResultsSlideProps> = ({ initialChartType = 
                     </defs>
                     {/* Grid */}
                     <g stroke="#94a3b8" strokeWidth="3" fill="none">
-                      <polygon points="200,50 344,125 344,275 200,350 56,275 56,125" opacity="0.6" />
-                      <polygon points="200,83 311,150 311,250 200,317 89,250 89,150" opacity="0.6" />
-                      <polygon points="200,117 278,175 278,225 200,283 122,225 122,175" opacity="0.6" />
+                      {[1, 0.75, 0.5].map(k => (
+                        <polygon key={k} points={getRadarPoints(Array(6).fill(maxValue * k), maxValue)} opacity="0.6" />
+                      ))}
                     </g>
                     {/* Data */}
                     <polygon
@@ -548,7 +540,7 @@ const MainResultsSlide: React.FC<MainResultsSlideProps> = ({ initialChartType = 
                     <span dangerouslySetInnerHTML={{
                       __html: insight.text.replace(
                         insight.highlight, 
-                        `<span class="highlight">${insight.highlight}</span>`
+                        `<span class="${styles.highlight}">${insight.highlight}</span>`
                       )
                     }} />
                   </li>

@@ -105,7 +105,7 @@ WHERE usertable.ycsb_key = 'user' || (p.rn - 1);`}</Code>
 
 export const DetailedPostgresDbFlow = ({ stepsToShow }: { stepsToShow?: (keyof typeof steps)[] }) => {
     
-    const stepsToRender = stepsToShow ? stepsToShow.map(key => steps[key]) : Object.values(steps);
+    const stepsToRender = (stepsToShow ?? (Object.keys(steps) as (keyof typeof steps)[])).map(key => <React.Fragment key={key}>{steps[key]}</React.Fragment>);
 
     return (
         <motion.div

@@ -30,8 +30,8 @@ $print-text-muted: #666666;
   position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  width: calc(100 * var(--vw));
+  height: calc(100 * var(--vh));
   z-index: 10;
   overflow: hidden;
   @include als-font();
@@ -102,7 +102,7 @@ $print-text-muted: #666666;
   margin: 0 auto;
   position: relative;
   z-index: 10;
-  margin-left: -350px;
+  margin-left: max(-350px, min(-100px, 640px - calc(50 * var(--vw)))); // was -350px: content went off-screen below ~1980px width
 }
 
 /* University Header - Fixed at top */
@@ -140,7 +140,7 @@ $print-text-muted: #666666;
   margin-bottom: 40px;
 
   .mainTitle {
-    @include responsive-font(30px, 5vw, 60px);
+    @include responsive-font(30px, calc(5 * var(--vw)), 60px);
     font-weight: 600;
     line-height: 1.15;
     margin: 0;
@@ -221,7 +221,7 @@ $print-text-muted: #666666;
 
 /* Label Styling */
 .label {
-  @include responsive-font(36px, 2.5vw, 40px);
+  @include responsive-font(36px, calc(2.5 * var(--vw)), 40px);
   font-weight: 400;
   color: $white-transparent-85;
   line-height: 1.4;
@@ -238,19 +238,19 @@ $print-text-muted: #666666;
 
 /* Value Styling */
 .value {
-  @include responsive-font(32px, 2.5vw, 40px);
+  @include responsive-font(32px, calc(2.5 * var(--vw)), 40px);
   font-weight: 500;
   color: $white;
   line-height: 1.4;
 
   &.supervisorName {
-    @include responsive-font(32px, 2.5vw, 40px);
+    @include responsive-font(32px, calc(2.5 * var(--vw)), 40px);
     font-weight: 500;
     color: $white;
   }
 
   &.supervisorTitle {
-    @include responsive-font(32px, 2.2vw, 40px);
+    @include responsive-font(32px, calc(2.2 * var(--vw)), 40px);
     font-weight: 400;
     color: $white-transparent-90;
   }
@@ -309,14 +309,14 @@ $print-text-muted: #666666;
 
   .date {
     color: $white-transparent-60;
-    @include responsive-font(16px, 2vw, 22px);
+    @include responsive-font(16px, calc(2 * var(--vw)), 22px);
     font-weight: 600;
     letter-spacing: 0.3px;
   }
 }
 
 /* Responsive Design */
-@media (max-width: 1200px) {
+@container stage (max-width: 1200px) {
   .titleSlideFullscreen {
     .titleContentContainer {
       padding: 0 40px 0 150px;
@@ -336,7 +336,7 @@ $print-text-muted: #666666;
   }
 }
 
-@media (max-width: 768px) {
+@container stage (max-width: 768px) {
   .titleSlideFullscreen {
     .titleContentContainer {
       padding: 0 30px 0 100px;
@@ -392,7 +392,7 @@ $print-text-muted: #666666;
   }
 }
 
-@media (max-width: 480px) {
+@container stage (max-width: 480px) {
   .titleSlideFullscreen {
     .titleContentContainer {
       padding: 0 20px 0 60px;

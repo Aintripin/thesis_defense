@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import styles from './RecommendationsSlide.module.scss';
 import CassandraLogo from '../../assets/apachecassandra.svg';

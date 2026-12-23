@@ -102,7 +102,7 @@ export const IndustryAdoptionBarChart: React.FC<ChartProps> = ({ isPrintTheme })
         .attr("y", isPrintTheme ? d => yScaleInd(d.percent) : height)
         .attr("width", xScale.bandwidth())
         .attr("height", isPrintTheme ? d => height - yScaleInd(d.percent) : 0)
-        .attr("fill", (d, i) => isPrintTheme ? `url(#bar-pattern-${i})` : `url(#bar-gradient-${i})`)
+        .attr("fill", (_d, i) => isPrintTheme ? `url(#bar-pattern-${i})` : `url(#bar-gradient-${i})`)
         .attr("rx", 4)
         .attr("ry", 4)
         .style("filter", isPrintTheme ? "none" : "drop-shadow(0 2px 4px rgba(0,0,0,0.1))")
@@ -204,12 +204,6 @@ export const IndustryAdoptionBarChart: React.FC<ChartProps> = ({ isPrintTheme })
       // Axis labels
       svg.append("text").attr("class", "axis-label-s8")
         .attr("text-anchor", "middle")
-        .attr("x", margin.left + width / 2)
-        .attr("y", effectiveHeight + 200)  // Positioned within the expanded SVG area
-        .style("fill", isPrintTheme ? "#000" : "#475569")
-        .text("Отрасль");
-      svg.append("text").attr("class", "axis-label-s8")
-        .attr("text-anchor", "middle")
         .attr("transform", "rotate(-90)")
         .attr("x", -(margin.top + height / 2))
         .attr("y", 18)
@@ -218,7 +212,7 @@ export const IndustryAdoptionBarChart: React.FC<ChartProps> = ({ isPrintTheme })
 
       // Add subtle hover effects to bars (disabled for print)
       if (!isPrintTheme) {
-        bars.on("mouseenter", function(event, d) {
+        bars.on("mouseenter", function() {
           d3.select(this)
             .transition()
             .duration(200)
